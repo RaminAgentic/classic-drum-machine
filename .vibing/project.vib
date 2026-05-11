@@ -1,0 +1,76 @@
+{
+  "id": "proj_1778531269435_rcwfbdboh",
+  "name": "Classic Drum Machine",
+  "concept": "8-step drum sequencer with 8 instruments, per-instrument recording with trim, volume/mute/solo controls, waveform visualization, and wooden cigar lounge theme",
+  "path": "/Users/raminhedayatpour/Documents/VibeProjects/ramin-hedayatpour-BFP27fWc/classic-drum-machine-tz2o",
+  "projectPath": "/Users/raminhedayatpour/Documents/VibeProjects/ramin-hedayatpour-BFP27fWc/classic-drum-machine-tz2o",
+  "status": "concept",
+  "deploymentPort": 5000,
+  "stagePort": 5003,
+  "targetUsers": [],
+  "businessGoals": [],
+  "projectType": "prototype",
+  "currentWizardStep": 0,
+  "useCaseNodes": [],
+  "requirementNodes": [],
+  "architectureNodes": [],
+  "sprintNodes": [],
+  "issueNodes": [],
+  "processFlow": {
+    "currentPhase": "concept",
+    "completedPhases": [],
+    "nodeCompletionStats": {
+      "concept": {
+        "total": 1,
+        "completed": 0,
+        "inProgress": 1,
+        "pending": 0
+      },
+      "useCase": {
+        "total": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "requirement": {
+        "total": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "architecture": {
+        "total": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "sprint": {
+        "total": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      }
+    },
+    "flowValid": true,
+    "validationErrors": [],
+    "lastUserInteraction": "2026-05-11T20:27:49.435Z",
+    "userFeedbackPending": false
+  },
+  "nodeHistory": [
+    {
+      "id": "hist_1778531269455",
+      "timestamp": "2026-05-11T20:27:49.435Z",
+      "action": "created",
+      "nodeId": "proj_1778531269435_rcwfbdboh",
+      "nodeType": "project",
+      "oldValue": null,
+      "newValue": "8-step drum sequencer with 8 instruments, per-instrument recording with trim, volume/mute/solo controls, waveform visualization, and wooden cigar lounge theme",
+      "cascadingChanges": [],
+      "userInitiated": true,
+      "userReasoning": "Project created by user"
+    }
+  ],
+  "createdAt": "2026-05-11T20:27:49.435Z",
+  "updatedAt": "2026-05-11T20:27:49.435Z",
+  "version": "1.0.0"
+}
