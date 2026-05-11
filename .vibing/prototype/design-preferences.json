@@ -1,0 +1,16 @@
+{
+  "designSystem": "dark",
+  "colorScheme": {
+    "primary": "#C8892A",
+    "secondary": "#8B5E3C",
+    "background": "#1A0A03",
+    "surface": "#4A2209",
+    "text": "#F0D9A8",
+    "accent": "#D4AF37"
+  },
+  "fontHeadings": "Playfair Display",
+  "fontBody": "Lato",
+  "fontMono": "Fira Code",
+  "componentLibrary": "tailwind",
+  "rationale": "Dark wooden cigar lounge aesthetic with deep mahogany background (#1A0A03), rich walnut surfaces (#4A2209), warm amber primary (#C8892A), and polished brass accent (#D4AF37). Playfair Display brings vintage serif elegance for headings; Lato provides clean sans-serif readability for body text and UI labels. Fira Code handles any monospaced BPM/tempo readouts. Tailwind utility classes enable rapid styling iteration for the custom theme. The palette evokes a warm, intimate lounge with wood grain textures and golden light — perfect for a premium beat-making experience."
+}

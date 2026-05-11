@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sketch A — Studio Console</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #fafaf8; font-family: 'Kalam', cursive; color: #555; padding: 24px; min-height: 100vh; }
+  h1 { font-family: 'Caveat', cursive; font-size: 32px; color: #444; text-align: center; margin-bottom: 4px; }
+  .subtitle { font-family: 'Caveat', cursive; font-size: 18px; color: #999; text-align: center; margin-bottom: 24px; }
+  .annotation { font-family: 'Caveat', cursive; font-size: 15px; color: #888; font-style: italic; }
+  .annotation::before { content: "~ "; }
+  .annotation::after { content: " ~"; }
+
+  /* Transport Bar */
+  .transport {
+    border: 2px dashed #999; border-radius: 8px; padding: 14px 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 16px; background: #f0efe8;
+  }
+  .transport-left { display: flex; gap: 12px; align-items: center; }
+  .btn { border: 2px dashed #888; border-radius: 6px; padding: 8px 18px; background: #e8e7e0; font-family: 'Kalam', cursive; font-size: 15px; color: #555; cursor: pointer; }
+  .btn-play { border-color: #6a6; color: #5a5; }
+  .btn-stop { border-color: #a66; color: #a55; }
+  .bpm-box { display: flex; align-items: center; gap: 8px; }
+  .bpm-value { font-family: 'Caveat', cursive; font-size: 28px; color: #666; border: 2px dashed #aaa; border-radius: 6px; padding: 4px 14px; background: #fff; }
+  .bpm-label { font-size: 13px; }
+  .io-btns { display: flex; gap: 8px; }
+
+  /* Main Layout: sidebar + grid */
+  .main { display: flex; gap: 0; margin-bottom: 16px; }
+
+  /* Channel Strip Sidebar */
+  .channel-strip {
+    width: 180px; flex-shrink: 0;
+    border: 2px dashed #999; border-right: none; border-radius: 8px 0 0 8px;
+    background: #f0efe8; padding: 8px 0;
+  }
+  .channel-header { font-family: 'Caveat', cursive; font-size: 13px; color: #aaa; text-align: center; padding: 4px 0 6px; border-bottom: 1px dashed #ccc; }
+  .channel-row {
+    display: flex; align-items: center; gap: 4px; padding: 6px 10px;
+    border-bottom: 1px dashed #ddd; height: 50px;
+  }
+  .channel-row:last-child { border-bottom: none; }
+  .inst-name { font-size: 13px; width: 52px; color: #666; }
+  .mini-btn { width: 22px; height: 22px; border: 1.5px dashed #aaa; border-radius: 4px; font-size: 10px; display: flex; align-items: center; justify-content: center; background: #e8e7e0; color: #777; }
+  .mini-btn.m { color: #c77; }
+  .mini-btn.s { color: #77b; }
+  .mini-btn.r { color: #7a7; border-radius: 50%; }
+  .vol-slider { width: 40px; height: 4px; background: #ccc; border-radius: 2px; position: relative; }
+  .vol-thumb { width: 8px; height: 12px; background: #999; border-radius: 2px; position: absolute; top: -4px; left: 28px; }
+
+  /* Sequencer Grid */
+  .grid-area {
+    flex: 1; border: 2px dashed #999; border-radius: 0 8px 8px 0;
+    background: #f5f4ed; padding: 8px 12px;
+  }
+  .grid-header { display: flex; gap: 6px; padding: 4px 0 6px; border-bottom: 1px dashed #ccc; justify-content: center; }
+  .step-num { width: 48px; text-align: center; font-family: 'Caveat', cursive; font-size: 13px; color: #aaa; }
+  .grid-row { display: flex; gap: 6px; padding: 5px 0; border-bottom: 1px dashed #eee; height: 50px; align-items: center; justify-content: center; }
+  .step-pad {
+    width: 48px; height: 36px; border: 2px dashed #bbb; border-radius: 6px;
+    background: #e8e7e0; position: relative;
+  }
+  .step-pad.active { background: #d5d0c0; border-color: #999; }
+  .step-pad.active::after { content: ""; position: absolute; inset: 4px; background: #aaa; border-radius: 3px; opacity: 0.5; }
+  .playhead-marker { position: absolute; top: -14px; font-family: 'Caveat', cursive; font-size: 11px; color: #888; width: 100%; text-align: center; }
+
+  /* Waveform Footer */
+  .waveform-bar {
+    border: 2px dashed #999; border-radius: 8px; padding: 12px 20px;
+    background: #f0efe8; display: flex; align-items: center; gap: 16px;
+  }
+  .waveform-label { font-family: 'Caveat', cursive; font-size: 16px; color: #888; white-space: nowrap; }
+  .waveform-canvas {
+    flex: 1; height: 52px; border: 1.5px dashed #bbb; border-radius: 6px;
+    background: #f8f7f0; position: relative; overflow: hidden;
+  }
+  .wave-line { position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: #ccc; }
+  .wave-squiggle {
+    position: absolute; top: 10px; left: 10px; right: 10px; bottom: 10px;
+    border-top: 2px solid #aaa; border-bottom: 2px solid #aaa;
+    border-radius: 50%; opacity: 0.4;
+  }
+
+  /* Layout annotations */
+  .layout-note {
+    position: relative; margin-top: 20px; text-align: center;
+  }
+  .arrow-note { font-family: 'Caveat', cursive; font-size: 14px; color: #aaa; margin: 4px 8px; display: inline-block; }
+</style>
+</head>
+<body>
+
+<h1>Sketch A: Studio Console</h1>
+<p class="subtitle">Classic hardware-inspired layout with left channel strip</p>
+
+<!-- Transport Bar -->
+<div style="position:relative">
+  <div class="transport">
+    <div class="transport-left">
+      <div class="btn btn-play">&#9654; Play</div>
+      <div class="btn btn-stop">&#9632; Stop</div>
+      <div class="bpm-box">
+        <span class="bpm-label">BPM</span>
+        <span class="bpm-value">120</span>
+        <span class="annotation">drag to change tempo</span>
+      </div>
+    </div>
+    <div class="io-btns">
+      <div class="btn">Save</div>
+      <div class="btn">Load</div>
+    </div>
+  </div>
+  <span class="arrow-note" style="position:absolute; top:-18px; left:12px;">transport controls always visible</span>
+</div>
+
+<!-- Main: Channel Strip + Grid -->
+<div class="main">
+  <!-- Channel Strip -->
+  <div class="channel-strip">
+    <div class="channel-header">Controls</div>
+    <div class="channel-row"><span class="inst-name">Kick</span><div class="mini-btn r">&#9679;</div><div class="mini-btn m">M</div><div class="mini-btn s">S</div><div class="vol-slider"><div class="vol-thumb"></div></div></div>
+    <div class="channel-row"><span class="inst-name">Snare</span><div class="mini-btn r">&#9679;</div><div class="mini-btn m">M</div><div class="mini-btn s">S</div><div class="vol-slider"><div class="vol-thumb"></div></div></div>
+    <div class="channel-row"><span class="inst-name">Hi-hat</span><div class="mini-btn r">&#9679;</div><div class="mini-btn m">M</div><div class="mini-btn s">S</div><div class="vol-slider"><div class="vol-thumb"></div></div></div>
+    <div class="channel-row"><span class="inst-name">Clap</span><div class="mini-btn r">&#9679;</div><div class="mini-btn m">M</div><div class="mini-btn s">S</div><div class="vol-slider"><div class="vol-thumb"></div></div></div>
+    <div class="channel-row"><span class="inst-name">Tom</span><div class="mini-btn r">&#9679;</div><div class="mini-btn m">M</div><div class="mini-btn s">S</div><div class="vol-slider"><div class="vol-thumb"></div></div></div>
+    <div class="channel-row"><span class="inst-name">Rim</span><div class="mini-btn r">&#9679;</div><div class="mini-btn m">M</div><div class="mini-btn s">S</div><div class="vol-slider"><div class="vol-thumb"></div></div></div>
+    <div class="channel-row"><span class="inst-name">Cowbell</span><div class="mini-btn r">&#9679;</div><div class="mini-btn m">M</div><div class="mini-btn s">S</div><div class="vol-slider"><div class="vol-thumb"></div></div></div>
+    <div class="channel-row"><span class="inst-name">Perc</span><div class="mini-btn r">&#9679;</div><div class="mini-btn m">M</div><div class="mini-btn s">S</div><div class="vol-slider"><div class="vol-thumb"></div></div></div>
+  </div>
+
+  <!-- Sequencer Grid -->
+  <div class="grid-area">
+    <div class="grid-header">
+      <span class="step-num">1</span><span class="step-num">2</span><span class="step-num">3</span><span class="step-num">4</span>
+      <span class="step-num">5</span><span class="step-num">6</span><span class="step-num">7</span><span class="step-num">8</span>
+    </div>
+    <!-- Row 1 - Kick: classic four-on-the-floor -->
+    <div class="grid-row">
+      <div class="step-pad active"><span class="playhead-marker">&#9660;</span></div>
+      <div class="step-pad"></div><div class="step-pad"></div><div class="step-pad active"></div>
+      <div class="step-pad active"></div><div class="step-pad"></div><div class="step-pad"></div><div class="step-pad active"></div>
+    </div>
+    <!-- Row 2 - Snare -->
+    <div class="grid-row">
+      <div class="step-pad"></div><div class="step-pad"></div><div class="step-pad active"></div><div class="step-pad"></div>
+      <div class="step-pad"></div><div class="step-pad"></div><div class="step-pad active"></div><div class="step-pad"></div>
+    </div>
+    <!-- Row 3 - HiHat -->
+    <div class="grid-row">
+      <div class="step-pad active"></div><div class="step-pad active"></div><div class="step-pad active"></div><div class="step-pad active"></div>
+      <div class="step-pad active"></div><div class="step-pad active"></div><div class="step-pad active"></div><div class="step-pad active"></div>
+    </div>
+    <!-- Rows 4-8 -->
+    <div class="grid-row"><div class="step-pad"></div><div class="step-pad"></div><div class="step-pad"></div><div class="step-pad active"></div><div class="step-pad"></div><div class="step-pad"></div><div class="step-pad"></div><div class="step-pad active"></div></div>
+    <div class="grid-row"><div class="step-pad"></div><div class="step-pad active"></div><div class="step-pad"></div><div class="step-pad"></div><div class="step-pad"></div><div class="step-pad active"></div><div class="step-pad"></div><div class="step-pad"></div></div>
+    <div class="grid-row"><div class="step-pad"></div><div class="step-pad"></div><div class="step-pad"></div><div class="step-pad"></div><div class="step-pad"></div><div class="step-pad"></div><div class="step-pad"></div><div class="step-pad"></div></div>
+    <div class="grid-row"><div class="step-pad"></div><div class="step-pad"></div><div class="step-pad"></div><div class="step-pad"></div><div class="step-pad active"></div><div class="step-pad"></div><div class="step-pad"></div><div class="step-pad"></div></div>
+    <div class="grid-row"><div class="step-pad"></div><div class="step-pad"></div><div class="step-pad active"></div><div class="step-pad"></div><div class="step-pad"></div><div class="step-pad"></div><div class="step-pad active"></div><div class="step-pad"></div></div>
+  </div>
+</div>
+
+<p class="annotation" style="text-align:center; margin-bottom:8px;">click any pad to toggle on/off &mdash; playhead arrow sweeps across columns during playback</p>
+
+<!-- Master Waveform -->
+<div class="waveform-bar">
+  <span class="waveform-label">Master<br>Output</span>
+  <div class="waveform-canvas">
+    <div class="wave-line"></div>
+    <div class="wave-squiggle"></div>
+  </div>
+  <span class="annotation">live AnalyserNode oscilloscope</span>
+</div>
+
+<div class="layout-note">
+  <span class="arrow-note">left strip = per-instrument controls</span>
+  <span class="arrow-note">center = 8x8 step grid (the star)</span>
+  <span class="arrow-note">bottom = master waveform viz</span>
+  <br>
+  <span class="annotation" style="font-size:14px;">record button opens trim overlay on that row</span>
+</div>
+
+</body>
+</html>

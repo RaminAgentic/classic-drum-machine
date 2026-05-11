@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sketch B — Channel Strip Rows</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #fafaf8; font-family: 'Kalam', cursive; color: #555; padding: 24px; min-height: 100vh; }
+  h1 { font-family: 'Caveat', cursive; font-size: 32px; color: #444; text-align: center; margin-bottom: 4px; }
+  .subtitle { font-family: 'Caveat', cursive; font-size: 18px; color: #999; text-align: center; margin-bottom: 20px; }
+  .annotation { font-family: 'Caveat', cursive; font-size: 15px; color: #888; font-style: italic; }
+
+  /* Sticky Header */
+  .header {
+    border: 2px dashed #999; border-radius: 8px; padding: 12px 20px;
+    background: #f0efe8; margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .header-left { display: flex; align-items: center; gap: 16px; }
+  .logo { font-family: 'Caveat', cursive; font-size: 22px; color: #666; }
+  .btn { border: 2px dashed #888; border-radius: 6px; padding: 6px 14px; background: #e8e7e0; font-family: 'Kalam', cursive; font-size: 14px; color: #555; }
+  .btn-play { border-color: #6a6; color: #5a5; }
+  .btn-stop { border-color: #a66; color: #a55; }
+  .bpm-display { font-family: 'Caveat', cursive; font-size: 26px; color: #666; border: 2px dashed #aaa; border-radius: 6px; padding: 2px 12px; background: #fff; }
+  .header-right { display: flex; gap: 8px; }
+
+  /* Column labels */
+  .col-labels {
+    display: flex; align-items: center; padding: 0 0 4px 0; margin-bottom: 4px;
+  }
+  .col-label-spacer { width: 280px; flex-shrink: 0; }
+  .col-nums { display: flex; gap: 4px; flex: 1; justify-content: center; }
+  .col-num { width: 44px; text-align: center; font-family: 'Caveat', cursive; font-size: 14px; color: #aaa; }
+  .wave-spacer { width: 120px; flex-shrink: 0; text-align: center; font-family: 'Caveat', cursive; font-size: 13px; color: #aaa; }
+
+  /* Channel strip row */
+  .strip {
+    border: 2px dashed #999; border-radius: 8px; padding: 8px 12px;
+    background: #f5f4ed; margin-bottom: 6px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .strip.muted { opacity: 0.45; }
+  .strip-name { font-size: 14px; color: #666; width: 56px; flex-shrink: 0; }
+  .strip-controls { display: flex; gap: 4px; flex-shrink: 0; }
+  .sm-btn { width: 26px; height: 26px; border: 1.5px dashed #aaa; border-radius: 4px; font-size: 10px; display: flex; align-items: center; justify-content: center; background: #e8e7e0; color: #777; }
+  .sm-btn.rec { border-radius: 50%; color: #b55; }
+  .sm-btn.mute { color: #c77; }
+  .sm-btn.solo { color: #77b; }
+  .vol-track { width: 50px; height: 4px; background: #ccc; border-radius: 2px; position: relative; flex-shrink: 0; }
+  .vol-handle { width: 8px; height: 14px; background: #999; border-radius: 2px; position: absolute; top: -5px; left: 35px; }
+  .sep { width: 1px; height: 30px; background: #ddd; flex-shrink: 0; margin: 0 4px; }
+  /* Steps */
+  .steps { display: flex; gap: 4px; flex: 1; justify-content: center; }
+  .pad {
+    width: 44px; height: 32px; border: 2px dashed #bbb; border-radius: 5px; background: #e8e7e0;
+  }
+  .pad.on { background: #d0ccbc; border-color: #999; position: relative; }
+  .pad.on::after { content: ""; position: absolute; inset: 4px; background: #aaa; border-radius: 3px; opacity: 0.5; }
+  /* Inline waveform */
+  .mini-wave { width: 120px; height: 32px; border: 1.5px dashed #bbb; border-radius: 5px; background: #f8f7f0; flex-shrink: 0; position: relative; overflow: hidden; }
+  .mini-wave-line { position: absolute; top: 50%; left: 6px; right: 6px; height: 1px; background: #ccc; }
+  .mini-wave-peak { position: absolute; width: 3px; background: #aaa; border-radius: 1px; }
+
+  /* Master output */
+  .master {
+    border: 2px dashed #999; border-radius: 8px; padding: 14px 20px;
+    background: #f0efe8; margin-top: 12px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .master-label { font-family: 'Caveat', cursive; font-size: 16px; color: #888; flex-shrink: 0; }
+  .master-wave { flex: 1; height: 48px; border: 1.5px dashed #bbb; border-radius: 6px; background: #f8f7f0; position: relative; }
+  .master-wave-center { position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: #ccc; }
+
+  .notes { margin-top: 16px; text-align: center; }
+  .note-item { font-family: 'Caveat', cursive; font-size: 14px; color: #aaa; display: inline-block; margin: 0 10px; }
+</style>
+</head>
+<body>
+
+<h1>Sketch B: Channel Strip Rows</h1>
+<p class="subtitle">Each instrument is one horizontal scanline &mdash; everything in a row</p>
+
+<!-- Header -->
+<div class="header">
+  <div class="header-left">
+    <span class="logo">Classic Drum Machine</span>
+    <div class="btn btn-play">&#9654; Play</div>
+    <div class="btn btn-stop">&#9632; Stop</div>
+    <span class="bpm-display">120</span>
+    <span class="annotation">BPM</span>
+  </div>
+  <div class="header-right">
+    <div class="btn">Save</div>
+    <div class="btn">Load</div>
+  </div>
+</div>
+
+<span class="annotation" style="margin-bottom:4px; display:block; text-align:center;">sticky header &mdash; stays visible while scrolling</span>
+
+<!-- Column labels -->
+<div class="col-labels">
+  <div class="col-label-spacer"></div>
+  <div class="col-nums">
+    <span class="col-num">1</span><span class="col-num">2</span><span class="col-num">3</span><span class="col-num">4</span>
+    <span class="col-num">5</span><span class="col-num">6</span><span class="col-num">7</span><span class="col-num">8</span>
+  </div>
+  <span class="wave-spacer">waveform</span>
+</div>
+
+<!-- Instrument strips -->
+<div class="strip">
+  <span class="strip-name">Kick</span>
+  <div class="strip-controls"><div class="sm-btn rec">&#9679;</div><div class="sm-btn mute">M</div><div class="sm-btn solo">S</div></div>
+  <div class="vol-track"><div class="vol-handle"></div></div><div class="sep"></div>
+  <div class="steps"><div class="pad on"></div><div class="pad"></div><div class="pad"></div><div class="pad on"></div><div class="pad on"></div><div class="pad"></div><div class="pad"></div><div class="pad on"></div></div>
+  <div class="sep"></div>
+  <div class="mini-wave"><div class="mini-wave-line"></div><div class="mini-wave-peak" style="left:15px;top:6px;height:20px;"></div><div class="mini-wave-peak" style="left:35px;top:10px;height:12px;"></div><div class="mini-wave-peak" style="left:55px;top:8px;height:16px;"></div><div class="mini-wave-peak" style="left:75px;top:11px;height:10px;"></div><div class="mini-wave-peak" style="left:95px;top:9px;height:14px;"></div></div>
+</div>
+
+<div class="strip">
+  <span class="strip-name">Snare</span>
+  <div class="strip-controls"><div class="sm-btn rec">&#9679;</div><div class="sm-btn mute">M</div><div class="sm-btn solo">S</div></div>
+  <div class="vol-track"><div class="vol-handle"></div></div><div class="sep"></div>
+  <div class="steps"><div class="pad"></div><div class="pad"></div><div class="pad on"></div><div class="pad"></div><div class="pad"></div><div class="pad"></div><div class="pad on"></div><div class="pad"></div></div>
+  <div class="sep"></div>
+  <div class="mini-wave"><div class="mini-wave-line"></div></div>
+</div>
+
+<div class="strip">
+  <span class="strip-name">Hi-hat</span>
+  <div class="strip-controls"><div class="sm-btn rec">&#9679;</div><div class="sm-btn mute">M</div><div class="sm-btn solo">S</div></div>
+  <div class="vol-track"><div class="vol-handle"></div></div><div class="sep"></div>
+  <div class="steps"><div class="pad on"></div><div class="pad on"></div><div class="pad on"></div><div class="pad on"></div><div class="pad on"></div><div class="pad on"></div><div class="pad on"></div><div class="pad on"></div></div>
+  <div class="sep"></div>
+  <div class="mini-wave"><div class="mini-wave-line"></div></div>
+</div>
+
+<div class="strip">
+  <span class="strip-name">Clap</span>
+  <div class="strip-controls"><div class="sm-btn rec">&#9679;</div><div class="sm-btn mute">M</div><div class="sm-btn solo">S</div></div>
+  <div class="vol-track"><div class="vol-handle"></div></div><div class="sep"></div>
+  <div class="steps"><div class="pad"></div><div class="pad"></div><div class="pad"></div><div class="pad on"></div><div class="pad"></div><div class="pad"></div><div class="pad"></div><div class="pad on"></div></div>
+  <div class="sep"></div>
+  <div class="mini-wave"><div class="mini-wave-line"></div></div>
+</div>
+
+<div class="strip muted">
+  <span class="strip-name">Tom</span>
+  <div class="strip-controls"><div class="sm-btn rec">&#9679;</div><div class="sm-btn mute" style="border-color:#c77;">M</div><div class="sm-btn solo">S</div></div>
+  <div class="vol-track"><div class="vol-handle"></div></div><div class="sep"></div>
+  <div class="steps"><div class="pad"></div><div class="pad on"></div><div class="pad"></div><div class="pad"></div><div class="pad"></div><div class="pad on"></div><div class="pad"></div><div class="pad"></div></div>
+  <div class="sep"></div>
+  <div class="mini-wave"><div class="mini-wave-line"></div></div>
+</div>
+
+<div class="strip">
+  <span class="strip-name">Rim</span>
+  <div class="strip-controls"><div class="sm-btn rec">&#9679;</div><div class="sm-btn mute">M</div><div class="sm-btn solo">S</div></div>
+  <div class="vol-track"><div class="vol-handle"></div></div><div class="sep"></div>
+  <div class="steps"><div class="pad"></div><div class="pad"></div><div class="pad"></div><div class="pad"></div><div class="pad"></div><div class="pad"></div><div class="pad"></div><div class="pad"></div></div>
+  <div class="sep"></div>
+  <div class="mini-wave"><div class="mini-wave-line"></div></div>
+</div>
+
+<div class="strip">
+  <span class="strip-name">Cowbell</span>
+  <div class="strip-controls"><div class="sm-btn rec">&#9679;</div><div class="sm-btn mute">M</div><div class="sm-btn solo">S</div></div>
+  <div class="vol-track"><div class="vol-handle"></div></div><div class="sep"></div>
+  <div class="steps"><div class="pad"></div><div class="pad"></div><div class="pad"></div><div class="pad"></div><div class="pad on"></div><div class="pad"></div><div class="pad"></div><div class="pad"></div></div>
+  <div class="sep"></div>
+  <div class="mini-wave"><div class="mini-wave-line"></div></div>
+</div>
+
+<div class="strip">
+  <span class="strip-name">Perc</span>
+  <div class="strip-controls"><div class="sm-btn rec">&#9679;</div><div class="sm-btn mute">M</div><div class="sm-btn solo">S</div></div>
+  <div class="vol-track"><div class="vol-handle"></div></div><div class="sep"></div>
+  <div class="steps"><div class="pad"></div><div class="pad"></div><div class="pad on"></div><div class="pad"></div><div class="pad"></div><div class="pad"></div><div class="pad on"></div><div class="pad"></div></div>
+  <div class="sep"></div>
+  <div class="mini-wave"><div class="mini-wave-line"></div></div>
+</div>
+
+<span class="annotation" style="display:block; text-align:center; margin:8px 0;">dimmed row = muted track &mdash; click record (&#9679;) to open trim overlay</span>
+
+<!-- Master -->
+<div class="master">
+  <span class="master-label">Master<br>Output</span>
+  <div class="master-wave"><div class="master-wave-center"></div></div>
+  <span class="annotation">live oscilloscope</span>
+</div>
+
+<div class="notes">
+  <span class="note-item">all-in-one rows = fast scanning</span>
+  <span class="note-item">inline waveforms show sample shape</span>
+  <span class="note-item">volume fader per row</span>
+</div>
+
+</body>
+</html>

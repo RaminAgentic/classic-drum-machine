@@ -1,0 +1,193 @@
+/* Sequencer Grid Styles — 8×8 wooden cigar lounge step sequencer */
+
+.sequencer-container {
+  padding: var(--spacing-lg);
+}
+
+.sequencer-grid .grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--grid-gap);
+}
+
+/* ─── Instrument Row ─── */
+
+.row {
+  display: grid;
+  grid-template-columns: 90px 160px 1fr;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: 6px var(--spacing-md);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  border: 1px solid transparent;
+  transition: opacity 0.15s ease, border-color 0.15s ease;
+}
+
+/* Row dimming when silenced (muted, or not soloed when others are) */
+.row[data-silenced="true"] {
+  opacity: 0.4;
+}
+
+/* Muted row styling */
+.row[data-muted="true"] .row-label {
+  text-decoration: line-through;
+  text-decoration-color: var(--color-mute);
+}
+
+/* Soloed row glow */
+.row[data-soloed="true"] {
+  border-color: var(--color-solo);
+  box-shadow: inset 3px 0 0 var(--color-solo), 0 0 12px rgba(212, 175, 55, 0.15);
+}
+
+/* ─── Row Label ─── */
+
+.row-label {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  user-select: none;
+}
+
+/* ─── Row Controls (volume, mute, solo) ─── */
+
+.row-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.volume-wrap {
+  width: 70px;
+  display: flex;
+  align-items: center;
+}
+
+.volume-slider {
+  width: 100%;
+  height: 4px;
+}
+
+/* Mute / Solo buttons */
+.mute-btn, .solo-btn {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.12s ease;
+  padding: 0;
+}
+
+.mute-btn:hover, .solo-btn:hover {
+  border-color: var(--color-text-secondary);
+}
+
+.mute-btn[aria-pressed="true"] {
+  background: var(--color-mute);
+  color: var(--color-text);
+  border-color: var(--color-mute);
+  box-shadow: 0 0 8px rgba(196, 77, 62, 0.4);
+}
+
+.solo-btn[aria-pressed="true"] {
+  background: var(--color-solo);
+  color: var(--color-background);
+  border-color: var(--color-solo);
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
+}
+
+/* ─── Step Buttons ─── */
+
+.row-steps {
+  display: grid;
+  grid-template-columns: repeat(8, var(--grid-cell-size));
+  gap: var(--grid-gap);
+}
+
+.step {
+  width: var(--grid-cell-size);
+  height: var(--grid-cell-size);
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.08s ease;
+  position: relative;
+  outline: none;
+}
+
+/* Inactive step — dark, embossed/recessed look */
+.step[aria-pressed="false"] {
+  background: linear-gradient(180deg, var(--color-surface-elevated), var(--color-surface));
+  box-shadow: var(--shadow-inset), 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.step[aria-pressed="false"]:hover {
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--color-surface-elevated) 70%, var(--color-primary)),
+    var(--color-surface)
+  );
+  box-shadow: var(--shadow-inset), 0 0 6px rgba(200, 137, 42, 0.15);
+}
+
+/* Active step — lit amber/brass glow */
+.step[aria-pressed="true"] {
+  background: radial-gradient(circle at 35% 35%, var(--color-accent), var(--color-step-active) 60%, #6e4a14);
+  box-shadow: 0 0 16px rgba(200, 137, 42, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.25);
+}
+
+.step[aria-pressed="true"]:hover {
+  box-shadow: 0 0 20px rgba(200, 137, 42, 0.65), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+}
+
+/* Playhead indicator — bright outline on current step column */
+.step.is-playing {
+  outline: 2px solid var(--color-playhead);
+  outline-offset: 2px;
+  z-index: 1;
+}
+
+.step.is-playing[aria-pressed="true"] {
+  box-shadow: 0 0 22px rgba(212, 175, 55, 0.7), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+}
+
+/* ─── Responsive ─── */
+
+@media (max-width: 900px) {
+  .row {
+    grid-template-columns: 70px 130px 1fr;
+    gap: 6px;
+    padding: 4px 8px;
+  }
+
+  .row-label {
+    font-size: 12px;
+  }
+
+  .volume-wrap {
+    width: 50px;
+  }
+
+  .row-steps {
+    grid-template-columns: repeat(8, 36px);
+    gap: 3px;
+  }
+
+  .step {
+    width: 36px;
+    height: 36px;
+  }
+}

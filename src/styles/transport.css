@@ -1,0 +1,101 @@
+/* Transport Bar Styles — Play/Stop/BPM controls */
+
+.transport-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xl);
+  padding: var(--spacing-md) var(--spacing-lg);
+  flex-wrap: wrap;
+}
+
+/* ─── Button Group ─── */
+
+.transport-buttons {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.transport-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 100px;
+  justify-content: center;
+}
+
+.transport-icon {
+  font-size: 1em;
+  line-height: 1;
+}
+
+/* Play button active state — warm brass glow */
+.play-btn.active,
+.play-btn[aria-pressed="true"] {
+  background: linear-gradient(180deg, var(--color-primary), #a06e1e);
+  color: var(--color-background);
+  box-shadow: 0 0 16px rgba(200, 137, 42, 0.5), 0 0 30px rgba(200, 137, 42, 0.2);
+  animation: pulse-glow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes pulse-glow {
+  from {
+    box-shadow: 0 0 16px rgba(200, 137, 42, 0.5), 0 0 30px rgba(200, 137, 42, 0.2);
+  }
+  to {
+    box-shadow: 0 0 20px rgba(200, 137, 42, 0.65), 0 0 40px rgba(200, 137, 42, 0.3);
+  }
+}
+
+/* Stop button hover */
+.stop-btn:hover {
+  border-color: var(--color-mute);
+  color: var(--color-mute);
+}
+
+/* ─── BPM Group ─── */
+
+.bpm-group {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  flex: 1;
+  min-width: 200px;
+}
+
+.bpm-label {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.bpm-display {
+  width: 72px;
+  font-size: var(--font-size-lg);
+}
+
+.bpm-slider {
+  flex: 1;
+  min-width: 100px;
+}
+
+/* ─── Responsive ─── */
+
+@media (max-width: 900px) {
+  .transport-bar {
+    gap: var(--spacing-md);
+  }
+
+  .transport-btn {
+    min-width: 80px;
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+
+  .bpm-group {
+    min-width: 160px;
+  }
+}

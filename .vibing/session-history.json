@@ -1,0 +1,23 @@
+{
+  "projectId": "proj_1778531269435_rcwfbdboh",
+  "sessions": [
+    {
+      "sessionId": "session_sprint_1778533406574_1_1778533582747",
+      "sprintId": "sprint_1778533406574_1",
+      "status": "completed",
+      "startedAt": "2026-05-11T21:06:22.747Z",
+      "tasksCompleted": 0,
+      "totalTasks": 4,
+      "endedAt": "2026-05-11T21:24:26.230Z"
+    },
+    {
+      "sessionId": "session_sprint_1778533406574_2_1778534366579",
+      "sprintId": "sprint_1778533406574_2",
+      "status": "running",
+      "startedAt": "2026-05-11T21:19:26.579Z",
+      "tasksCompleted": 0,
+      "totalTasks": 4
+    }
+  ],
+  "lastUpdated": "2026-05-11T21:24:26.261Z"
+}

@@ -1,0 +1,49 @@
+/* Design Tokens — sourced from design-tokens.json
+   MUST match variable names exactly for Design Control Panel integration */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&family=Fira+Code:wght@400;500&display=swap');
+
+:root {
+  /* Colors */
+  --color-background: #1A0A03;
+  --color-surface: #2D1508;
+  --color-surface-elevated: #3A1D0C;
+  --color-primary: #C8892A;
+  --color-secondary: #8B5E3C;
+  --color-accent: #D4AF37;
+  --color-text: #F0D9A8;
+  --color-text-secondary: #B39872;
+  --color-border: #4A2209;
+  --color-step-active: #C8892A;
+  --color-step-inactive: #2D1508;
+  --color-playhead: #D4AF37;
+  --color-waveform: #C8892A;
+  --color-record: #E53935;
+  --color-mute: #C44D3E;
+  --color-solo: #D4AF37;
+
+  /* Typography */
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Fira Code', 'Courier New', monospace;
+  --font-size-base: 14px;
+  --font-size-lg: 20px;
+
+  /* Spacing */
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 24px;
+  --grid-cell-size: 44px;
+  --grid-gap: 4px;
+
+  /* Shape */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  /* Effects */
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.6);
+  --shadow-glow: 0 0 20px rgba(200, 137, 42, 0.15);
+  --shadow-inset: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}

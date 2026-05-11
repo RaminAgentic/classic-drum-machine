@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sketch C — Split Panel Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #fafaf8; font-family: 'Kalam', cursive; color: #555; padding: 24px; min-height: 100vh; }
+  h1 { font-family: 'Caveat', cursive; font-size: 32px; color: #444; text-align: center; margin-bottom: 4px; }
+  .subtitle { font-family: 'Caveat', cursive; font-size: 18px; color: #999; text-align: center; margin-bottom: 20px; }
+  .annotation { font-family: 'Caveat', cursive; font-size: 15px; color: #888; font-style: italic; }
+
+  .panels { display: flex; gap: 16px; min-height: 520px; }
+
+  /* Left Panel - Sequencer */
+  .left-panel {
+    flex: 1; border: 2px dashed #999; border-radius: 8px;
+    background: #f0efe8; padding: 14px; display: flex; flex-direction: column;
+  }
+  .panel-title { font-family: 'Caveat', cursive; font-size: 20px; color: #666; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+  .btn { border: 2px dashed #888; border-radius: 6px; padding: 5px 12px; background: #e8e7e0; font-family: 'Kalam', cursive; font-size: 13px; color: #555; }
+  .btn-play { border-color: #6a6; color: #5a5; }
+  .btn-stop { border-color: #a66; color: #a55; }
+  .transport-row { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; }
+  .bpm-val { font-family: 'Caveat', cursive; font-size: 22px; color: #666; border: 2px dashed #aaa; border-radius: 6px; padding: 2px 10px; background: #fff; }
+
+  /* Compact Grid */
+  .grid { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+  .grid-row { display: flex; align-items: center; gap: 3px; }
+  .row-label { width: 50px; font-size: 11px; color: #888; flex-shrink: 0; text-align: right; padding-right: 6px; }
+  .cell {
+    flex: 1; height: 32px; border: 1.5px dashed #bbb; border-radius: 4px; background: #e8e7e0;
+    cursor: pointer; position: relative;
+  }
+  .cell.on { background: #d0ccbc; border-color: #999; }
+  .cell.on::after { content: ""; position: absolute; inset: 3px; background: #aaa; border-radius: 2px; opacity: 0.5; }
+  .cell.selected-row { border-color: #888; background: #dddacc; }
+  .row-select-dot { width: 16px; height: 16px; border: 1.5px dashed #aaa; border-radius: 50%; flex-shrink: 0; margin-left: 4px; }
+  .row-select-dot.active { background: #bbb; border-color: #888; }
+
+  /* Waveform footer in left panel */
+  .left-wave { margin-top: 10px; border: 1.5px dashed #bbb; border-radius: 6px; height: 40px; background: #f8f7f0; position: relative; }
+  .left-wave-line { position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: #ccc; }
+
+  /* Right Panel - Detail Area */
+  .right-panel {
+    width: 340px; flex-shrink: 0; border: 2px dashed #999; border-radius: 8px;
+    background: #f5f4ed; padding: 14px; display: flex; flex-direction: column; gap: 12px;
+  }
+
+  /* Tab bar */
+  .tabs { display: flex; gap: 4px; margin-bottom: 4px; }
+  .tab { flex: 1; text-align: center; border: 1.5px dashed #aaa; border-radius: 6px 6px 0 0; padding: 6px 4px; font-family: 'Caveat', cursive; font-size: 15px; color: #999; background: #eeeee6; }
+  .tab.active { color: #555; background: #f5f4ed; border-bottom-color: #f5f4ed; }
+
+  /* Trim editor */
+  .detail-section { border: 1.5px dashed #bbb; border-radius: 6px; padding: 10px; background: #f0efe8; }
+  .detail-title { font-family: 'Caveat', cursive; font-size: 17px; color: #666; margin-bottom: 8px; }
+  .trim-wave { height: 64px; border: 1.5px dashed #bbb; border-radius: 4px; background: #f8f7f0; position: relative; margin-bottom: 8px; }
+  .trim-wave-center { position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: #ccc; }
+  .trim-handle { position: absolute; top: 0; bottom: 0; width: 3px; background: #999; }
+  .trim-handle.start { left: 20%; }
+  .trim-handle.end { right: 15%; }
+  .trim-region { position: absolute; top: 0; bottom: 0; left: 20%; right: 15%; background: rgba(0,0,0,0.06); }
+  .trim-btns { display: flex; gap: 6px; }
+  .trim-peaks { position: absolute; bottom: 4px; left: 22%; display: flex; gap: 4px; align-items: flex-end; }
+  .peak-bar { width: 3px; background: #aaa; border-radius: 1px; }
+
+  /* Mixer section */
+  .mixer-row { display: flex; align-items: center; gap: 6px; padding: 5px 0; border-bottom: 1px dashed #ddd; }
+  .mixer-row:last-child { border-bottom: none; }
+  .mixer-name { width: 50px; font-size: 12px; color: #777; }
+  .mixer-fader { flex: 1; height: 4px; background: #ccc; border-radius: 2px; position: relative; }
+  .mixer-thumb { width: 8px; height: 14px; background: #999; border-radius: 2px; position: absolute; top: -5px; }
+  .mixer-btn { width: 22px; height: 22px; border: 1.5px dashed #aaa; border-radius: 4px; font-size: 9px; display: flex; align-items: center; justify-content: center; background: #e8e7e0; color: #777; }
+
+  /* Save/Load */
+  .io-section { display: flex; flex-direction: column; gap: 8px; }
+  .io-row { display: flex; gap: 8px; }
+
+  .notes { margin-top: 16px; text-align: center; font-family: 'Caveat', cursive; font-size: 14px; color: #aaa; }
+</style>
+</head>
+<body>
+
+<h1>Sketch C: Split Panel Studio</h1>
+<p class="subtitle">Sequencer on the left, context-sensitive detail panel on the right</p>
+
+<div class="panels">
+  <!-- LEFT: Sequencer + Transport -->
+  <div class="left-panel">
+    <div class="panel-title">
+      <span>Sequencer</span>
+      <span class="annotation" style="font-size:13px;">click row dot to select</span>
+    </div>
+    <div class="transport-row">
+      <div class="btn btn-play">&#9654; Play</div>
+      <div class="btn btn-stop">&#9632; Stop</div>
+      <span class="bpm-val">120</span>
+      <span class="annotation" style="font-size:13px;">BPM</span>
+    </div>
+    <div class="grid">
+      <div class="grid-row"><span class="row-label">Kick</span><div class="cell on"></div><div class="cell"></div><div class="cell"></div><div class="cell on"></div><div class="cell on"></div><div class="cell"></div><div class="cell"></div><div class="cell on"></div><div class="row-select-dot"></div></div>
+      <div class="grid-row"><span class="row-label">Snare</span><div class="cell selected-row"></div><div class="cell selected-row"></div><div class="cell on selected-row"></div><div class="cell selected-row"></div><div class="cell selected-row"></div><div class="cell selected-row"></div><div class="cell on selected-row"></div><div class="cell selected-row"></div><div class="row-select-dot active"></div></div>
+      <div class="grid-row"><span class="row-label">Hi-hat</span><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="cell on"></div><div class="row-select-dot"></div></div>
+      <div class="grid-row"><span class="row-label">Clap</span><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell on"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell on"></div><div class="row-select-dot"></div></div>
+      <div class="grid-row"><span class="row-label">Tom</span><div class="cell"></div><div class="cell on"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell on"></div><div class="cell"></div><div class="cell"></div><div class="row-select-dot"></div></div>
+      <div class="grid-row"><span class="row-label">Rim</span><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="row-select-dot"></div></div>
+      <div class="grid-row"><span class="row-label">Cowbell</span><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell on"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="row-select-dot"></div></div>
+      <div class="grid-row"><span class="row-label">Perc</span><div class="cell"></div><div class="cell"></div><div class="cell on"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell on"></div><div class="cell"></div><div class="row-select-dot"></div></div>
+    </div>
+    <div class="left-wave"><div class="left-wave-line"></div></div>
+    <span class="annotation" style="text-align:center; display:block; margin-top:4px; font-size:13px;">master oscilloscope</span>
+  </div>
+
+  <!-- RIGHT: Detail Panel -->
+  <div class="right-panel">
+    <div class="tabs">
+      <div class="tab active">Trim</div>
+      <div class="tab">Mixer</div>
+      <div class="tab">File</div>
+    </div>
+
+    <!-- Trim Tab (active) -->
+    <div class="detail-section">
+      <div class="detail-title">Snare &mdash; Trim Editor</div>
+      <span class="annotation" style="font-size:13px;">selected instrument shown here</span>
+      <div class="trim-wave">
+        <div class="trim-wave-center"></div>
+        <div class="trim-region"></div>
+        <div class="trim-handle start"></div>
+        <div class="trim-handle end"></div>
+        <div class="trim-peaks">
+          <div class="peak-bar" style="height:20px;"></div>
+          <div class="peak-bar" style="height:30px;"></div>
+          <div class="peak-bar" style="height:24px;"></div>
+          <div class="peak-bar" style="height:35px;"></div>
+          <div class="peak-bar" style="height:18px;"></div>
+          <div class="peak-bar" style="height:28px;"></div>
+          <div class="peak-bar" style="height:14px;"></div>
+          <div class="peak-bar" style="height:22px;"></div>
+          <div class="peak-bar" style="height:32px;"></div>
+          <div class="peak-bar" style="height:16px;"></div>
+        </div>
+      </div>
+      <div class="trim-btns">
+        <div class="btn" style="font-size:12px;">&#9679; Record New</div>
+        <div class="btn" style="font-size:12px;">&#9654; Preview</div>
+        <div class="btn" style="font-size:12px;">&#10003; Apply Trim</div>
+      </div>
+    </div>
+
+    <!-- Mixer preview (collapsed) -->
+    <div class="detail-section" style="opacity:0.5;">
+      <div class="detail-title">Quick Mix</div>
+      <div class="mixer-row"><span class="mixer-name">Kick</span><div class="mixer-fader"><div class="mixer-thumb" style="left:75%;"></div></div><div class="mixer-btn">M</div><div class="mixer-btn">S</div></div>
+      <div class="mixer-row"><span class="mixer-name">Snare</span><div class="mixer-fader"><div class="mixer-thumb" style="left:60%;"></div></div><div class="mixer-btn">M</div><div class="mixer-btn">S</div></div>
+      <div class="mixer-row"><span class="mixer-name">Hi-hat</span><div class="mixer-fader"><div class="mixer-thumb" style="left:45%;"></div></div><div class="mixer-btn">M</div><div class="mixer-btn">S</div></div>
+      <span class="annotation" style="font-size:12px;">+ 5 more rows...</span>
+    </div>
+
+    <!-- File I/O -->
+    <div class="detail-section" style="opacity:0.5;">
+      <div class="detail-title">Save / Load</div>
+      <div class="io-row">
+        <div class="btn" style="flex:1; text-align:center;">Export JSON</div>
+        <div class="btn" style="flex:1; text-align:center;">Import JSON</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="notes">
+  <span>left panel = always-visible grid &amp; transport</span> &nbsp;|&nbsp;
+  <span>right panel = switches between trim / mixer / file tabs</span> &nbsp;|&nbsp;
+  <span>selecting a row updates the trim editor</span>
+</div>
+
+</body>
+</html>

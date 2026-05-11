@@ -1,0 +1,115 @@
+timestamp,projectId,projectName,iterationId,iterationNumber,stepId,taskType,agent,vendor,model,inputTokens,outputTokens,totalTokens,costUsd,durationMs,operation,sessionId
+2026-05-11T20:28:12.540Z,proj_1778531269435_rcwfbdboh,,,,,other,welcome-generator,anthropic,claude-sonnet-4-6,3,489,492,0.02253475,14863,"Greet the user starting a new project. Mention:
+- The project name: ""Classic Drum Machine""
+- Their c",welcome-proj_1778531269435_rcwfbdboh-1778531277676
+2026-05-11T20:28:25.996Z,proj_1778531269435_rcwfbdboh,,,,,other,welcome-generator,anthropic,claude-sonnet-4-6,3,540,543,0.0132204,13449,"Greet the user starting a new project. Mention:
+- The project name: ""Classic Drum Machine""
+- Their c",welcome-proj_1778531269435_rcwfbdboh-1778531292546
+2026-05-11T20:37:56.849Z,proj_1778531269435_rcwfbdboh,Classic Drum Machine,,,,other,autopilot-manager,anthropic,claude-sonnet-4-6,3,1493,1496,0.103398,26937,"## Template Steps
+  0. id=""project-definition"" ""Project Definition"" [approved] — template: form-inpu",autopilot-flight-plan-mp1nxy8anxjm
+2026-05-11T20:39:01.098Z,proj_1778531269435_rcwfbdboh,Classic Drum Machine,,,use-cases,generation,artifact-generator,anthropic,claude-sonnet-4-6,5,4444,4449,0.102627,63402,"Generate 4-6 comprehensive use cases based on the project concept, target users, and business goals.",generator-session-use-cases
+2026-05-11T20:39:23.916Z,proj_1778531269435_rcwfbdboh,Classic Drum Machine,,,,other,autopilot-manager,anthropic,claude-sonnet-4-6,3,724,727,0.09143875,19879,"## Step: Use Cases
+Iteration: 1 of 3
+
+## Project
+Name: Classic Drum Machine
+Concept: 8-step drum seq",autopilot-gate-use-cases-1
+2026-05-11T20:39:54.050Z,proj_1778531269435_rcwfbdboh,Classic Drum Machine,,,,other,planner,anthropic,claude-sonnet-4-6,3,2147,2150,0.0548625,30095,"Step: Use Cases
+Description: Generate and refine use cases from the project definition
+
+Artifacts:
+
+",
+2026-05-11T20:40:51.682Z,proj_1778531269435_rcwfbdboh,Classic Drum Machine,,,requirements,generation,artifact-generator,anthropic,claude-sonnet-4-6,4,5908,5912,0.13324635,86756,Extract detailed functional and non-functional requirements from the approved use cases. Each requir,generator-session-requirements
+2026-05-11T20:41:15.016Z,proj_1778531269435_rcwfbdboh,Classic Drum Machine,,,,other,autopilot-manager,anthropic,claude-sonnet-4-6,3,837,840,0.09653925000000001,20754,"## Step: Requirements
+Iteration: 1 of 3
+
+## Project
+Name: Classic Drum Machine
+Concept: 8-step drum ",autopilot-gate-requirements-1
+2026-05-11T20:42:01.378Z,proj_1778531269435_rcwfbdboh,Classic Drum Machine,,,,other,planner,anthropic,claude-sonnet-4-6,3,3029,3032,0.07120825,46293,"Step: Requirements
+Description: Extract functional and non-functional requirements from use cases
+
+A",
+2026-05-11T20:42:13.928Z,proj_1778531269435_rcwfbdboh,Classic Drum Machine,,,architecture,generation,artifact-generator,anthropic,claude-sonnet-4-6,3,2656,2659,0.06879125,57899,Propose 2-3 distinct architecture options for this project based on the requirements. Each option sh,generator-session-architecture
+2026-05-11T20:42:33.532Z,proj_1778531269435_rcwfbdboh,Classic Drum Machine,,,,other,autopilot-manager,anthropic,claude-sonnet-4-6,3,539,542,0.09016949999999999,15362,"## Step: Architecture
+Iteration: 1 of 3
+
+## Project
+Name: Classic Drum Machine
+Concept: 8-step drum ",autopilot-gate-architecture-1
+2026-05-11T20:43:04.089Z,proj_1778531269435_rcwfbdboh,Classic Drum Machine,,,,other,manager-claude-code-fast,anthropic,claude-sonnet-4-6,3,1380,1383,0.040369499999999996,29515,"Generate design recommendations for this project:
+
+PROJECT CONCEPT: ""8-step drum sequencer with 8 in",design-generator-session
+2026-05-11T20:43:04.094Z,proj_1778531269435_rcwfbdboh,,,,,generation,design-generator,anthropic,claude-sonnet-4-6,3,1380,1383,0.040369499999999996,0,"Generate design recommendations for this project:
+
+PROJECT CONCEPT: ""8-step drum sequencer with 8 in",
+2026-05-11T20:43:25.825Z,proj_1778531269435_rcwfbdboh,Classic Drum Machine,,,,other,planner,anthropic,claude-sonnet-4-6,3,2332,2335,0.058506499999999996,52217,"Step: Architecture
+Description: Generate architecture options and select a technology stack
+
+Artifac",
+2026-05-11T20:44:25.846Z,proj_1778531269435_rcwfbdboh,Classic Drum Machine,,,,diagram,planner,anthropic,claude-sonnet-4-6,3,2207,2210,0.05292675000000001,32287,"# Project: Classic Drum Machine
+## Concept: 8-step drum sequencer with 8 instruments, per-instrument",
+2026-05-11T20:45:07.871Z,proj_1778531269435_rcwfbdboh,Classic Drum Machine,,,,diagram,planner,anthropic,claude-sonnet-4-6,3,3077,3080,0.06761500000000001,42022,"# Project: Classic Drum Machine
+## Concept: 8-step drum sequencer with 8 instruments, per-instrument",
+2026-05-11T20:45:26.856Z,proj_1778531269435_rcwfbdboh,Classic Drum Machine,,,,diagram,planner,anthropic,claude-sonnet-4-6,3,823,826,0.033691,18980,"# Project: Classic Drum Machine
+## Concept: 8-step drum sequencer with 8 instruments, per-instrument",
+2026-05-11T20:45:46.580Z,proj_1778531269435_rcwfbdboh,Classic Drum Machine,,,,diagram,planner,anthropic,claude-sonnet-4-6,3,940,943,0.03525125,19719,"# Project: Classic Drum Machine
+## Concept: 8-step drum sequencer with 8 instruments, per-instrument",
+2026-05-11T20:46:01.345Z,proj_1778531269435_rcwfbdboh,Classic Drum Machine,,,,diagram,planner,anthropic,claude-sonnet-4-6,3,825,828,0.029447000000000004,14762,"# Project: Classic Drum Machine
+## Concept: 8-step drum sequencer with 8 instruments, per-instrument",
+2026-05-11T20:47:13.603Z,proj_1778531269435_rcwfbdboh,Classic Drum Machine,,,design,design,designer-agent,anthropic,claude-opus-4-6,11,18036,18047,0.8468957499999998,249364,Generate design preferences and 3 napkin-style layout sketches for this project.,designer-sketch-proj_1778531269435_rcwfbdboh
+2026-05-11T20:54:44.351Z,proj_1778531269435_rcwfbdboh,Classic Drum Machine,,,design,design,designer-agent,anthropic,claude-opus-4-6,16,30873,30889,1.37519225,389541,"Create a web prototype for this project based on the use cases, requirements, and architecture in th",designer-session-proj_1778531269435_rcwfbdboh
+2026-05-11T21:03:26.567Z,proj_1778531269435_rcwfbdboh,Classic Drum Machine,,,,other,sprint-planner,anthropic,claude-sonnet-4-6,6,368,374,0.1412085,10485,"SPRINT PLANNING - Generate NEXT PHASE for: 8-step drum sequencer with 8 instruments, per-instrument ",sprint-generator-session
+2026-05-11T21:03:26.573Z,proj_1778531269435_rcwfbdboh,,,,,planning,sprint-planner,anthropic,claude-sonnet-4-6,6,368,374,0.1412085,0,"SPRINT PLANNING - Generate NEXT PHASE for: 8-step drum sequencer with 8 instruments, per-instrument ",
+2026-05-11T21:03:48.674Z,proj_1778531269435_rcwfbdboh,Classic Drum Machine,,,,other,planner,anthropic,claude-sonnet-4-6,3,1316,1319,0.033353499999999994,33603,"Step: Design
+Description: UI/UX design decisions and component planning
+
+Artifacts:
+
+### Design Syst",
+2026-05-11T21:03:56.531Z,proj_1778531269435_rcwfbdboh,Classic Drum Machine,,,,other,task-generator,anthropic,claude-sonnet-4-6,6,2446,2452,0.11288999999999998,29913,"Generate specific tasks for this sprint in the context of the actual project:
+
+PROJECT TYPE: simple
+",task-generator-session
+2026-05-11T21:04:26.554Z,proj_1778531269435_rcwfbdboh,Classic Drum Machine,,,,other,task-generator,anthropic,claude-sonnet-4-6,6,2396,2402,0,30009,"Generate specific tasks for this sprint in the context of the actual project:
+
+PROJECT TYPE: simple
+",task-generator-session
+2026-05-11T21:06:18.705Z,proj_1778531269435_rcwfbdboh,Classic Drum Machine,,,,other,autopilot-manager,anthropic,claude-sonnet-4-6,3,360,363,0.08710524999999998,10940,"## Template Steps
+  0. id=""project-definition"" ""Project Definition"" [approved] — template: form-inpu",autopilot-flight-plan-mp1oyrpokw4u
+2026-05-11T21:08:41.027Z,proj_1778531269435_rcwfbdboh,Classic Drum Machine,,,,other,execution-planner,anthropic,claude-sonnet-4-6,11,10285,10296,0.479973,138236,"# SPRINT EXECUTION PLANNING
+
+## Project Context:
+**Project**: 8-step drum sequencer with 8 instrumen",sprint-execution-session
+2026-05-11T21:08:41.033Z,proj_1778531269435_rcwfbdboh,,,,,planning,sprint-execution-planner,anthropic,claude-sonnet-4-6,11,10285,10296,0.479973,0,"# SPRINT EXECUTION PLANNING
+
+## Project Context:
+**Project**: 8-step drum sequencer with 8 instrumen",
+2026-05-11T21:13:35.556Z,proj_1778531269435_rcwfbdboh,Classic Drum Machine,,,,diagram,planner,anthropic,claude-sonnet-4-6,3,1886,1889,0.034664,27292,"# Project: Classic Drum Machine
+## Concept: 8-step drum sequencer with 8 instruments, per-instrument",
+2026-05-11T21:14:04.677Z,proj_1778531269435_rcwfbdboh,Classic Drum Machine,,,,diagram,planner,anthropic,claude-sonnet-4-6,3,1929,1932,0.035760099999999996,29117,"# Project: Classic Drum Machine
+## Concept: 8-step drum sequencer with 8 instruments, per-instrument",
+2026-05-11T21:14:20.229Z,proj_1778531269435_rcwfbdboh,Classic Drum Machine,,,,diagram,planner,anthropic,claude-sonnet-4-6,3,651,654,0.0165589,15546,"# Project: Classic Drum Machine
+## Concept: 8-step drum sequencer with 8 instruments, per-instrument",
+2026-05-11T21:14:40.314Z,proj_1778531269435_rcwfbdboh,Classic Drum Machine,,,,diagram,planner,anthropic,claude-sonnet-4-6,3,1339,1342,0.026825599999999998,20078,"# Project: Classic Drum Machine
+## Concept: 8-step drum sequencer with 8 instruments, per-instrument",
+2026-05-11T21:14:57.523Z,proj_1778531269435_rcwfbdboh,Classic Drum Machine,,,,diagram,planner,anthropic,claude-sonnet-4-6,3,1206,1209,0.0237237,17204,"# Project: Classic Drum Machine
+## Concept: 8-step drum sequencer with 8 instruments, per-instrument",
+2026-05-11T21:15:18.065Z,proj_1778531269435_rcwfbdboh,Classic Drum Machine,,,development,coding,devserver-agent,anthropic,claude-opus-4-6,7,1070,1077,0.09149425,33442,Start the dev server for this project on port 5000. Read package.json first.,devserver-proj_1778531269435_rcwfbdboh
+2026-05-11T21:17:12.594Z,proj_1778531269435_rcwfbdboh,,,,development,coding,devserver-agent,anthropic,claude-opus-4-6,15,3796,3811,0.34769150000000004,114523,SYSTEM VERIFICATION FAILED: The development server at http://localhost:5000 is NOT responding. Your ,devserver-proj_1778531269435_rcwfbdboh
+2026-05-11T21:17:43.600Z,proj_1778531269435_rcwfbdboh,,,,development,coding,devserver-agent,anthropic,claude-opus-4-6,7,841,848,0,30999,"SYSTEM: POST-TASK VALIDATION REQUIRED.
+
+Before reporting completion, you must validate your changes:",devserver-proj_1778531269435_rcwfbdboh
+2026-05-11T21:19:30.135Z,proj_1778531269435_rcwfbdboh,,,,development,coding,vibing-agent-service,anthropic,claude-opus-4-6,66,26682,26748,2.3601490000000003,649059,Execute the sprint tasks as described in the system prompt. Read the project files for any additiona,sprint-execution-sprint_1778533406574_1-1778533721041
+2026-05-11T21:21:47.433Z,proj_1778531269435_rcwfbdboh,Classic Drum Machine,,,,other,execution-planner,anthropic,claude-sonnet-4-6,10,11653,11663,0.07379649999999993,140791,"# SPRINT EXECUTION PLANNING
+
+## Project Context:
+**Project**: 8-step drum sequencer with 8 instrumen",sprint-execution-session
+2026-05-11T21:21:47.439Z,proj_1778531269435_rcwfbdboh,,,,,planning,sprint-execution-planner,anthropic,claude-sonnet-4-6,10,11653,11663,0.07379649999999993,0,"# SPRINT EXECUTION PLANNING
+
+## Project Context:
+**Project**: 8-step drum sequencer with 8 instrumen",
+2026-05-11T21:24:25.971Z,proj_1778531269435_rcwfbdboh,,,,development,coding,vibing-agent-service,anthropic,claude-opus-4-6,10,8973,8983,0,295823,"SYSTEM: POST-TASK VALIDATION REQUIRED.
+
+Before reporting completion, you must validate your changes:",sprint-execution-sprint_1778533406574_1-1778533721041

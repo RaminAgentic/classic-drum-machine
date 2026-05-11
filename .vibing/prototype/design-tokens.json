@@ -1,0 +1,267 @@
+{
+  "version": 1,
+  "format": "web",
+  "tokens": [
+    {
+      "variable": "--color-background",
+      "label": "Background (Mahogany)",
+      "group": "Colors",
+      "type": "color",
+      "default": "#1A0A03"
+    },
+    {
+      "variable": "--color-surface",
+      "label": "Surface (Dark Wood)",
+      "group": "Colors",
+      "type": "color",
+      "default": "#2D1508"
+    },
+    {
+      "variable": "--color-surface-elevated",
+      "label": "Elevated Surface",
+      "group": "Colors",
+      "type": "color",
+      "default": "#3A1D0C"
+    },
+    {
+      "variable": "--color-primary",
+      "label": "Primary (Amber)",
+      "group": "Colors",
+      "type": "color",
+      "default": "#C8892A"
+    },
+    {
+      "variable": "--color-secondary",
+      "label": "Secondary (Walnut)",
+      "group": "Colors",
+      "type": "color",
+      "default": "#8B5E3C"
+    },
+    {
+      "variable": "--color-accent",
+      "label": "Accent (Brass Gold)",
+      "group": "Colors",
+      "type": "color",
+      "default": "#D4AF37"
+    },
+    {
+      "variable": "--color-text",
+      "label": "Text (Cream)",
+      "group": "Colors",
+      "type": "color",
+      "default": "#F0D9A8"
+    },
+    {
+      "variable": "--color-text-secondary",
+      "label": "Text Secondary",
+      "group": "Colors",
+      "type": "color",
+      "default": "#B39872"
+    },
+    {
+      "variable": "--color-border",
+      "label": "Border",
+      "group": "Colors",
+      "type": "color",
+      "default": "#4A2209"
+    },
+    {
+      "variable": "--color-step-active",
+      "label": "Active Step Glow",
+      "group": "Colors",
+      "type": "color",
+      "default": "#C8892A"
+    },
+    {
+      "variable": "--color-step-inactive",
+      "label": "Inactive Step",
+      "group": "Colors",
+      "type": "color",
+      "default": "#2D1508"
+    },
+    {
+      "variable": "--color-playhead",
+      "label": "Playhead",
+      "group": "Colors",
+      "type": "color",
+      "default": "#D4AF37"
+    },
+    {
+      "variable": "--color-waveform",
+      "label": "Waveform Line",
+      "group": "Colors",
+      "type": "color",
+      "default": "#C8892A"
+    },
+    {
+      "variable": "--color-record",
+      "label": "Record Indicator",
+      "group": "Colors",
+      "type": "color",
+      "default": "#E53935"
+    },
+    {
+      "variable": "--color-mute",
+      "label": "Mute Button",
+      "group": "Colors",
+      "type": "color",
+      "default": "#C44D3E"
+    },
+    {
+      "variable": "--color-solo",
+      "label": "Solo Button",
+      "group": "Colors",
+      "type": "color",
+      "default": "#D4AF37"
+    },
+    {
+      "variable": "--font-heading",
+      "label": "Heading Font",
+      "group": "Typography",
+      "type": "font",
+      "default": "'Playfair Display', Georgia, serif"
+    },
+    {
+      "variable": "--font-body",
+      "label": "Body Font",
+      "group": "Typography",
+      "type": "font",
+      "default": "'Lato', -apple-system, BlinkMacSystemFont, sans-serif"
+    },
+    {
+      "variable": "--font-mono",
+      "label": "Mono Font",
+      "group": "Typography",
+      "type": "font",
+      "default": "'Fira Code', 'Courier New', monospace"
+    },
+    {
+      "variable": "--font-size-base",
+      "label": "Base Font Size",
+      "group": "Typography",
+      "type": "length",
+      "default": "14px",
+      "min": 11,
+      "max": 18,
+      "unit": "px"
+    },
+    {
+      "variable": "--font-size-lg",
+      "label": "Large Font Size",
+      "group": "Typography",
+      "type": "length",
+      "default": "20px",
+      "min": 16,
+      "max": 28,
+      "unit": "px"
+    },
+    {
+      "variable": "--spacing-md",
+      "label": "Medium Spacing",
+      "group": "Spacing",
+      "type": "length",
+      "default": "12px",
+      "min": 8,
+      "max": 20,
+      "unit": "px"
+    },
+    {
+      "variable": "--spacing-lg",
+      "label": "Large Spacing",
+      "group": "Spacing",
+      "type": "length",
+      "default": "16px",
+      "min": 12,
+      "max": 28,
+      "unit": "px"
+    },
+    {
+      "variable": "--spacing-xl",
+      "label": "Extra Large Spacing",
+      "group": "Spacing",
+      "type": "length",
+      "default": "24px",
+      "min": 16,
+      "max": 40,
+      "unit": "px"
+    },
+    {
+      "variable": "--grid-cell-size",
+      "label": "Grid Cell Size",
+      "group": "Spacing",
+      "type": "length",
+      "default": "44px",
+      "min": 32,
+      "max": 60,
+      "unit": "px"
+    },
+    {
+      "variable": "--grid-gap",
+      "label": "Grid Gap",
+      "group": "Spacing",
+      "type": "length",
+      "default": "4px",
+      "min": 2,
+      "max": 8,
+      "unit": "px"
+    },
+    {
+      "variable": "--radius-sm",
+      "label": "Small Radius",
+      "group": "Shape",
+      "type": "length",
+      "default": "4px",
+      "min": 0,
+      "max": 12,
+      "unit": "px"
+    },
+    {
+      "variable": "--radius-md",
+      "label": "Medium Radius",
+      "group": "Shape",
+      "type": "length",
+      "default": "6px",
+      "min": 0,
+      "max": 16,
+      "unit": "px"
+    },
+    {
+      "variable": "--radius-lg",
+      "label": "Large Radius",
+      "group": "Shape",
+      "type": "length",
+      "default": "10px",
+      "min": 0,
+      "max": 24,
+      "unit": "px"
+    },
+    {
+      "variable": "--shadow-md",
+      "label": "Medium Shadow",
+      "group": "Effects",
+      "type": "shadow",
+      "default": "0 4px 12px rgba(0, 0, 0, 0.5)"
+    },
+    {
+      "variable": "--shadow-lg",
+      "label": "Large Shadow",
+      "group": "Effects",
+      "type": "shadow",
+      "default": "0 8px 24px rgba(0, 0, 0, 0.6)"
+    },
+    {
+      "variable": "--shadow-glow",
+      "label": "Glow Effect",
+      "group": "Effects",
+      "type": "shadow",
+      "default": "0 0 20px rgba(200, 137, 42, 0.15)"
+    },
+    {
+      "variable": "--shadow-inset",
+      "label": "Inset Shadow",
+      "group": "Effects",
+      "type": "shadow",
+      "default": "inset 0 2px 4px rgba(0, 0, 0, 0.3)"
+    }
+  ]
+}
