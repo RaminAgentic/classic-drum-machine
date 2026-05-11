@@ -6,7 +6,7 @@
   "projectPath": "/Users/raminhedayatpour/Documents/VibeProjects/ramin-hedayatpour-BFP27fWc/classic-drum-machine-tz2o",
   "status": "completed",
   "createdAt": "2026-05-11T20:27:49.677Z",
-  "updatedAt": "2026-05-11T21:35:28.423Z",
+  "updatedAt": "2026-05-11T21:49:42.322Z",
   "version": "1.0.0",
   "useCaseNodes": [
     {
@@ -586,7 +586,21 @@
             }
           ]
         }
-      ]
+      ],
+      "codeReview": {
+        "summary": "No integration issues found",
+        "totalIssues": 0,
+        "issuesByPriority": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "issueIds": [],
+        "reviewerModel": "haiku",
+        "noIssuesFound": true,
+        "reviewedAt": "2026-05-11T21:36:29.088Z"
+      }
     }
   ],
   "issueNodes": [],
@@ -596,11 +610,39 @@
     "nodeCompletionStats": {},
     "flowValid": true,
     "validationErrors": [],
-    "lastUserInteraction": "2026-05-11T21:04:45.644Z",
+    "lastUserInteraction": "2026-05-11T21:44:13.374Z",
     "userFeedbackPending": false
   },
   "nodeHistory": [],
-  "mcpServers": {},
+  "mcpServers": {
+    "sourceControl": {
+      "enabled": true,
+      "provider": "github",
+      "config": {
+        "repository": "RaminAgentic/classic-drum-machine"
+      }
+    },
+    "productDefinition": {
+      "enabled": false,
+      "provider": "jira",
+      "config": {}
+    },
+    "issues": {
+      "enabled": false,
+      "provider": "linear",
+      "config": {}
+    },
+    "documentation": {
+      "enabled": false,
+      "provider": "confluence",
+      "config": {}
+    },
+    "taskManagement": {
+      "enabled": false,
+      "provider": "trello",
+      "config": {}
+    }
+  },
   "templateId": "software-dev-v1",
   "stepStates": {
     "project-definition": {
@@ -857,6 +899,8 @@
     "#F0D9A8",
     "#D4AF37"
   ],
+  "selectedSketchId": "sketch-c",
+  "selectedSketchName": "Split Panel Studio",
   "upskillingGateState": {
     "before-development": {
       "appliedAt": 1778533473221,

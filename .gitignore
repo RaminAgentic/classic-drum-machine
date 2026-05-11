@@ -43,3 +43,4 @@ temp/
 # Cache
 .cache/
 *.tsbuildinfo
+project.vib

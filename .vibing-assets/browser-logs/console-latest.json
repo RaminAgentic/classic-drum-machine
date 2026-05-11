@@ -2,7 +2,7 @@
   "sessionId": "session_1778534838133",
   "sessionUrl": "http://localhost:5000",
   "sessionTitle": "Loading...",
-  "lastUpdated": "2026-05-11T21:34:48.349Z",
+  "lastUpdated": "2026-05-11T21:35:58.679Z",
   "logs": [
     {
       "level": "log",
@@ -743,6 +743,111 @@
       "level": "warning",
       "message": "Console capture initialized",
       "timestamp": "2026-05-11T21:34:48.347Z",
+      "line": 8,
+      "sourceId": ""
+    },
+    {
+      "level": "warning",
+      "message": "Console capture initialized",
+      "timestamp": "2026-05-11T21:35:54.725Z",
+      "line": 8,
+      "sourceId": ""
+    },
+    {
+      "level": "warning",
+      "message": "Console capture initialized",
+      "timestamp": "2026-05-11T21:35:54.725Z",
+      "line": 8,
+      "sourceId": ""
+    },
+    {
+      "level": "warning",
+      "message": "Console capture initialized",
+      "timestamp": "2026-05-11T21:35:54.725Z",
+      "line": 8,
+      "sourceId": ""
+    },
+    {
+      "level": "warning",
+      "message": "Console capture initialized",
+      "timestamp": "2026-05-11T21:35:54.725Z",
+      "line": 8,
+      "sourceId": ""
+    },
+    {
+      "level": "warning",
+      "message": "Console capture initialized",
+      "timestamp": "2026-05-11T21:35:54.725Z",
+      "line": 8,
+      "sourceId": ""
+    },
+    {
+      "level": "warning",
+      "message": "Console capture initialized",
+      "timestamp": "2026-05-11T21:35:54.725Z",
+      "line": 8,
+      "sourceId": ""
+    },
+    {
+      "level": "warning",
+      "message": "Console capture initialized",
+      "timestamp": "2026-05-11T21:35:54.725Z",
+      "line": 8,
+      "sourceId": ""
+    },
+    {
+      "level": "warning",
+      "message": "Console capture initialized",
+      "timestamp": "2026-05-11T21:35:58.677Z",
+      "line": 8,
+      "sourceId": ""
+    },
+    {
+      "level": "warning",
+      "message": "Console capture initialized",
+      "timestamp": "2026-05-11T21:35:58.678Z",
+      "line": 8,
+      "sourceId": ""
+    },
+    {
+      "level": "warning",
+      "message": "Console capture initialized",
+      "timestamp": "2026-05-11T21:35:58.678Z",
+      "line": 8,
+      "sourceId": ""
+    },
+    {
+      "level": "warning",
+      "message": "Console capture initialized",
+      "timestamp": "2026-05-11T21:35:58.678Z",
+      "line": 8,
+      "sourceId": ""
+    },
+    {
+      "level": "warning",
+      "message": "Console capture initialized",
+      "timestamp": "2026-05-11T21:35:58.678Z",
+      "line": 8,
+      "sourceId": ""
+    },
+    {
+      "level": "warning",
+      "message": "Console capture initialized",
+      "timestamp": "2026-05-11T21:35:58.678Z",
+      "line": 8,
+      "sourceId": ""
+    },
+    {
+      "level": "warning",
+      "message": "Console capture initialized",
+      "timestamp": "2026-05-11T21:35:58.678Z",
+      "line": 8,
+      "sourceId": ""
+    },
+    {
+      "level": "warning",
+      "message": "Console capture initialized",
+      "timestamp": "2026-05-11T21:35:58.678Z",
       "line": 8,
       "sourceId": ""
     }
