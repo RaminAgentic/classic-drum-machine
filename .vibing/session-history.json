@@ -13,11 +13,12 @@
     {
       "sessionId": "session_sprint_1778533406574_2_1778534366579",
       "sprintId": "sprint_1778533406574_2",
-      "status": "running",
+      "status": "completed",
       "startedAt": "2026-05-11T21:19:26.579Z",
       "tasksCompleted": 0,
-      "totalTasks": 4
+      "totalTasks": 4,
+      "endedAt": "2026-05-11T21:35:28.530Z"
     }
   ],
-  "lastUpdated": "2026-05-11T21:24:26.261Z"
+  "lastUpdated": "2026-05-11T21:35:28.534Z"
 }

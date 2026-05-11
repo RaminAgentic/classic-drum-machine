@@ -14,14 +14,27 @@
 
 .row {
   display: grid;
-  grid-template-columns: 90px 160px 1fr;
+  grid-template-columns: 90px 200px 1fr;
   align-items: center;
   gap: var(--spacing-md);
   padding: 6px var(--spacing-md);
   border-radius: var(--radius-md);
   background: var(--color-surface);
-  border: 1px solid transparent;
+  border: 2px solid transparent;
   transition: opacity 0.15s ease, border-color 0.15s ease;
+  position: relative;
+  outline: none;
+}
+
+/* Focused row — brass-amber ring for keyboard navigation */
+.row.is-focused {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 12px rgba(200, 137, 42, 0.2);
+}
+
+.row:focus-visible {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 12px rgba(200, 137, 42, 0.2);
 }
 
 /* Row dimming when silenced (muted, or not soloed when others are) */
@@ -41,6 +54,12 @@
   box-shadow: inset 3px 0 0 var(--color-solo), 0 0 12px rgba(212, 175, 55, 0.15);
 }
 
+/* Recording row — red border */
+.row[data-recording="true"] {
+  border-color: var(--color-record);
+  box-shadow: 0 0 16px rgba(229, 57, 53, 0.2);
+}
+
 /* ─── Row Label ─── */
 
 .row-label {
@@ -54,16 +73,16 @@
   user-select: none;
 }
 
-/* ─── Row Controls (volume, mute, solo) ─── */
+/* ─── Row Controls (volume, mute, solo, record, edit) ─── */
 
 .row-controls {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
 }
 
 .volume-wrap {
-  width: 70px;
+  width: 60px;
   display: flex;
   align-items: center;
 }
@@ -90,6 +109,7 @@
   justify-content: center;
   transition: all 0.12s ease;
   padding: 0;
+  flex-shrink: 0;
 }
 
 .mute-btn:hover, .solo-btn:hover {
@@ -110,6 +130,107 @@
   box-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
 }
 
+/* ─── Record Button ─── */
+
+.rec-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.rec-dot {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-record);
+  transition: all 0.15s ease;
+}
+
+.rec-btn:hover {
+  border-color: var(--color-record);
+  box-shadow: 0 0 8px rgba(229, 57, 53, 0.3);
+}
+
+.rec-btn.is-recording {
+  border-color: var(--color-record);
+  background: rgba(229, 57, 53, 0.15);
+  box-shadow: 0 0 12px rgba(229, 57, 53, 0.4);
+}
+
+.rec-btn.is-recording .rec-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--color-record);
+  animation: rec-blink 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes rec-blink {
+  from { opacity: 1; }
+  to { opacity: 0.3; }
+}
+
+/* ─── Edit (Pencil) Button ─── */
+
+.edit-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: all 0.12s ease;
+  flex-shrink: 0;
+}
+
+.edit-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* ─── Recording Indicator ─── */
+
+.rec-indicator {
+  position: absolute;
+  top: 4px;
+  right: var(--spacing-md);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--color-record);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.rec-pulse {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-record);
+  animation: rec-blink 0.6s ease-in-out infinite alternate;
+}
+
 /* ─── Step Buttons ─── */
 
 .row-steps {
@@ -124,15 +245,29 @@
   border: none;
   border-radius: var(--radius-sm);
   cursor: pointer;
-  transition: all 0.08s ease;
   position: relative;
   outline: none;
+  /* Brass bevel */
+  box-shadow:
+    inset 1px 1px 0 rgba(212, 175, 55, 0.15),
+    inset -1px -1px 0 rgba(138, 106, 32, 0.2),
+    0 2px 4px rgba(0, 0, 0, 0.4);
+  transition: transform 60ms ease-out, box-shadow 0.08s ease, background 0.08s ease;
+}
+
+/* Pad press effect */
+.step:active {
+  transform: translateY(1px);
 }
 
 /* Inactive step — dark, embossed/recessed look */
 .step[aria-pressed="false"] {
   background: linear-gradient(180deg, var(--color-surface-elevated), var(--color-surface));
-  box-shadow: var(--shadow-inset), 0 1px 2px rgba(0, 0, 0, 0.3);
+  box-shadow:
+    var(--shadow-inset),
+    inset 1px 1px 0 rgba(212, 175, 55, 0.08),
+    inset -1px -1px 0 rgba(138, 106, 32, 0.1),
+    0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .step[aria-pressed="false"]:hover {
@@ -146,29 +281,81 @@
 /* Active step — lit amber/brass glow */
 .step[aria-pressed="true"] {
   background: radial-gradient(circle at 35% 35%, var(--color-accent), var(--color-step-active) 60%, #6e4a14);
-  box-shadow: 0 0 16px rgba(200, 137, 42, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.25);
+  box-shadow:
+    0 0 12px rgba(200, 137, 42, 0.5),
+    inset 0 0 6px rgba(255, 184, 77, 0.2),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.2),
+    inset -1px -1px 0 rgba(138, 106, 32, 0.3);
 }
 
 .step[aria-pressed="true"]:hover {
-  box-shadow: 0 0 20px rgba(200, 137, 42, 0.65), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0 0 20px rgba(200, 137, 42, 0.65),
+    inset 0 0 8px rgba(255, 184, 77, 0.25),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.25);
 }
 
-/* Playhead indicator — bright outline on current step column */
+/* Playhead indicator — pulsing amber outline */
 .step.is-playing {
   outline: 2px solid var(--color-playhead);
   outline-offset: 2px;
   z-index: 1;
+  animation: pulse-amber 80ms ease-out;
+}
+
+@keyframes pulse-amber {
+  0% {
+    outline-color: rgba(212, 175, 55, 1);
+    outline-width: 3px;
+  }
+  100% {
+    outline-color: rgba(212, 175, 55, 0.7);
+    outline-width: 2px;
+  }
 }
 
 .step.is-playing[aria-pressed="true"] {
-  box-shadow: 0 0 22px rgba(212, 175, 55, 0.7), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0 0 22px rgba(212, 175, 55, 0.7),
+    inset 0 0 8px rgba(255, 184, 77, 0.3),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.3);
 }
 
-/* ─── Responsive ─── */
+/* Step focus ring for keyboard nav */
+.step:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
 
-@media (max-width: 900px) {
+/* ─── Reduced Motion ─── */
+
+@media (prefers-reduced-motion: reduce) {
+  .step {
+    transition: none;
+  }
+
+  .step:active {
+    transform: none;
+  }
+
+  .step.is-playing {
+    animation: none;
+  }
+
+  .rec-btn.is-recording .rec-dot {
+    animation: none;
+  }
+
+  .rec-pulse {
+    animation: none;
+  }
+}
+
+/* ─── Responsive — Tablet ─── */
+
+@media (max-width: 1023px) {
   .row {
-    grid-template-columns: 70px 130px 1fr;
+    grid-template-columns: 70px 170px 1fr;
     gap: 6px;
     padding: 4px 8px;
   }
@@ -178,16 +365,75 @@
   }
 
   .volume-wrap {
-    width: 50px;
+    width: 45px;
   }
 
   .row-steps {
-    grid-template-columns: repeat(8, 36px);
+    grid-template-columns: repeat(8, 44px);
     gap: 3px;
   }
 
   .step {
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* ─── Responsive — Mobile ─── */
+
+@media (max-width: 639px) {
+  .row {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    gap: 4px;
+    padding: 6px 8px;
+  }
+
+  .row-label {
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .row-controls {
+    order: -1;
+    justify-content: flex-start;
+    gap: 4px;
+  }
+
+  .row > .row-label {
+    display: flex;
+    align-items: center;
+  }
+
+  .row-steps {
+    grid-template-columns: repeat(8, 1fr);
+    gap: 3px;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .row-steps::-webkit-scrollbar {
+    display: none;
+  }
+
+  .step {
+    width: 100%;
+    min-width: 44px;
+    height: 44px;
+  }
+
+  .volume-wrap {
+    width: 50px;
+  }
+
+  .rec-indicator {
+    top: 2px;
+    right: 8px;
+    font-size: 9px;
   }
 }
